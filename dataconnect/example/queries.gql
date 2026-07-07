@@ -1,0 +1,21 @@
+mutation CreateResearcher($name: String!, $email: String!, $role: String!) @auth(level: USER) {
+  researcher_insert(data: { name: $name, email: $email, role: $role })
+}
+
+mutation CreateProject($name: String!, $leadResearcherId: UUID!) @auth(level: USER) {
+  project_insert(data: { name: $name, leadResearcherId: $leadResearcherId })
+}
+
+mutation CreateExperiment($title: String!, $status: String!, $date: Date!, $projectId: UUID!) @auth(level: USER) {
+  experiment_insert(data: { title: $title, status: $status, datePerformed: $date, projectId: $projectId })
+}
+
+query ListProjectsWithResearchers @auth(level: USER) {
+  projects {
+    name
+    leadResearcher {
+      name
+      role
+    }
+  }
+}

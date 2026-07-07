@@ -1,0 +1,47 @@
+import nodemailer from "nodemailer";
+
+export const sendBookingEmail = async (req, res) => {
+  const { email, name, lab, provider } = req.body;
+
+  const transporter = nodemailer.createTransport({
+    service: "gmail",
+    auth: {
+      user: process.env.EMAIL_USER,
+      pass: process.env.EMAIL_PASS,
+    },
+  });
+
+  const bookingLink =
+    provider === "quest"
+      ? "https://appointment.questdiagnostics.com/as-home"
+      : provider === "labcorp"
+      ? "https://www.labcorp.com/patients/labs-and-appointments"
+      : "https://yourapp.com/appointment";
+
+  await transporter.sendMail({
+    from: "Holisti <no-reply@holisti.com>",
+    to: email,
+    subject: "Your Lab Booking is Confirmed",
+    html: `
+      <div>
+        <h2>Hi ${name || "there"},</h2>
+
+        <p>Your lab selection is confirmed.</p>
+
+        <h3>Lab Details</h3>
+        <p><b>${lab.name}</b></p>
+        <p>${lab.address}</p>
+
+        <h3>Next Step</h3>
+        <p>Complete your booking here:</p>
+        <a href="${bookingLink}">Book Appointment</a>
+
+        <p style="margin-top:20px;">
+          You will receive a reminder before your visit.
+        </p>
+      </div>
+    `,
+  });
+
+  res.json({ success: true });
+};

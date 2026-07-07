@@ -1,0 +1,18 @@
+node_modules/
+*.local
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Firebase credentials
+backend/serviceAccountKey.json
+
+# Build files
+build/
+dist/
+
+
+backend/serviceAccountKey.json
+src/dataconnect-generated/
